@@ -84,7 +84,7 @@ Then open `http://localhost:8000`.
 3. Settings → Pages → **Deploy from a branch** → `main` / `(root)` → Save.
 4. Open the Pages URL on your phone and install it.
 
-> After uploading a new version, bump the `CACHE` name in `service-worker.js` (e.g. `oryvex-v19`) so players get the update.
+> After uploading a new version, bump the `CACHE` name in `service-worker.js` (e.g. `oryvex-v20`) so players get the update.
 
 ## Leaderboard setup
 
@@ -94,7 +94,7 @@ See [SETUP.md](SETUP.md) for the Firebase Firestore rules and key restrictions.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Game, styles and logic |
+| `index.html` | Game, styles and logic (everything is in this one file) |
 | `service-worker.js` | Offline support and caching |
 | `manifest.json` | PWA install info |
 | `logo.png`, `icon-*.png`, `favicon*`, `og-image.png` | Branding and icons |
@@ -113,3 +113,13 @@ magick logo.png -resize 512x512 icon-512.png
 **Made with ♥ — tap, match, climb.**
 
 </div>
+
+
+## ORYVEX generation upgrade (v22)
+
+- Adds animated collectible companion characters, three timed power-ups, six additional arenas, daily missions, colour-blind shape markers, and a local per-mode top-10 leaderboard.
+- Preserves the original four modes, orb skins, trails, achievements, streak rewards, shop, settings, save import/export, audio, and online leaderboard.
+- All new gameplay and rendering code is vanilla JavaScript and Canvas; no runtime CDN or third-party library is added.
+- The service worker cache is `oryvex-v22`.
+- Local leaderboard and mission progress are stored in this browser's localStorage and are not synced between devices.
+- Real-device testing is still required for final release confidence.
