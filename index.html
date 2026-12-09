@@ -375,7 +375,7 @@ const ymd=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(),yest=()=>{cons
 if(store.get("oryvexBestDay","")!==today()){best.daily=0;store.set("oryvexBest_daily",0);store.set("oryvexBestDay",today())}
 function streakNow(){const l=lastN(),n=dayN();return l===n||l===n-1?(+store.get("oryvexStreak",0)||0):0}
 function renderDaily(){const s=streakNow(),c=claimedToday(),dn=c?((s-1)%7)+1:s%7,g=$("streakGrid");g.innerHTML="";REW.forEach((r,i)=>{const d=document.createElement("div");d.className="day"+(i<dn?" done":"")+(!c&&i===dn?" now":"");d.innerHTML="DAY "+(i+1)+"<b>"+r+"</b>";g.appendChild(d)});$("claimBtn").textContent=c?"DONE":"CLAIM +"+REW[s%7]+" ✦"}
-const FB={projectId:"oryvex-37064",apiKey:"AIzaSyD24eU2KmjUhXqh25lTWs1IK-4BxqDSdeE"};/* paste your Firebase values here, see SETUP.md */
+const FB={projectId:"oryvex-deb2a",apiKey:"AIzaSyDjoLBRoDP00aGe3MdqFmSPtdl0cgW4pW0"};/* paste your Firebase values here, see SETUP.md */
 const lbc=m=>"lb_"+(m==="daily"?"daily_"+today():m);
 const fbOn=()=>FB.projectId&&FB.apiKey,fbU=p=>"https://firestore.googleapis.com/v1/projects/"+FB.projectId+"/databases/(default)/documents"+p;
 let uid=store.get("oryvexUid","");if(!uid){uid=Math.random().toString(36).slice(2,12)+Date.now().toString(36);store.set("oryvexUid",uid)}
