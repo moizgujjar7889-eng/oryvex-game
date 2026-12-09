@@ -182,6 +182,14 @@ button{min-height:44px;touch-action:manipulation}.play-btn{min-height:56px}.mode
 
 .seg{grid-template-columns:repeat(4,1fr)!important}
 .hud::before{content:"";position:absolute;z-index:-1;left:0;right:0;top:-20px;height:130px;background:linear-gradient(rgba(3,4,12,.8),transparent)}
+#deskHint{display:none}
+@keyframes dspin{to{transform:rotate(360deg)}}
+@media(min-width:900px) and (hover:hover){
+body::before,body::after{content:"";position:fixed;z-index:0;pointer-events:none;border-radius:50%;width:clamp(120px,16vw,230px);aspect-ratio:1;background:conic-gradient(var(--c1,#32DBF0) 0 25%,#F6DF0E 0 50%,#8C13FB 0 75%,#FF0181 0 100%);-webkit-mask:radial-gradient(circle,transparent 62%,#000 63%);mask:radial-gradient(circle,transparent 62%,#000 63%);opacity:.5;animation:dspin 9s linear infinite}
+body::before{left:7vw;top:22vh}body::after{right:7vw;bottom:22vh;animation-direction:reverse}
+#app{position:relative;z-index:1}
+#deskHint{display:block;position:fixed;z-index:1;left:0;right:0;bottom:14px;text-align:center;font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.5);pointer-events:none}}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
 </style>
 </head>
 <body>
@@ -292,7 +300,7 @@ button{min-height:44px;touch-action:manipulation}.play-btn{min-height:56px}.mode
     <div id="hud" class="hud hidden"><strong id="hudScore">0</strong><span id="hudMode" class="lvl">LEVEL 1</span><span id="hudLives"></span><span id="powerHud" class="power-hud"></span></div>
     <div id="tapHint" class="tap-hint hidden">TAP TO JUMP</div>
     <div id="toast" class="toast"></div>
-  </main>
+  </main><div id="deskHint">TAP / SPACE JUMP &nbsp;·&nbsp; P PAUSE &nbsp;·&nbsp; ESC BACK</div>
 <script>
 (()=>{"use strict";
 let ctx;const $=id=>document.getElementById(id),cv=$("game");ctx=cv.getContext("2d");
@@ -520,7 +528,7 @@ function fxUpdate(dt){for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*
  if(ball&&state==="playing"){ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>16)ball.trail.shift()}}
 
 /* ---------- game flow ---------- */
-let runId=0,runDay="";function startGame(){runId=Date.now();runDay=today();shieldT=slowT=magnetT=0;arenaOff=mode==="daily"?dayN()%ARENAS.length:Math.floor(Math.random()*ARENAS.length);sr=mode==="daily"?mulberry(hash(today())):Math.random;if(mode==="daily"){stats.daily++;saveStats()}tutT=0;ball={x:w/2,y:h*.7,hy:h*.7,vy:0,r:11,color:Math.floor(sr()*4),trail:[]};
+let runId=0,runDay="";function startGame(){runId=Date.now();runDay=today();shieldT=slowT=magnetT=0;arenaOff=mode==="daily"?dayN()%ARENAS.length:Math.floor(Math.random()*ARENAS.length);sr=mode==="daily"?mulberry(hash(today())):Math.random;if(mode==="daily"){stats.daily++;saveStats()}tutT=0;ball={x:w/2,y:h*.7,hy:h*.7,vy:0,r:10,color:Math.floor(sr()*4),trail:[]};
  camY=0;obstacles=[];items=[];parts=[];waves=[];texts=[];score=0;runStars=0;lives=MODES[mode].lives;invuln=0;started=false;continueUsed=false;lastType="";count=0;lvl=1;passedN=0;hueCur=ARENAS[arenaI()][1];banner=null;flash=0;edge=ball.y-130;
  updateHud();setState("playing");toast("ARENA \u00B7 "+ARENAS[arenaI()][0]);last=performance.now()}
 function goHome(){ball=null;menuDemo();setState("start");refreshHome()}
