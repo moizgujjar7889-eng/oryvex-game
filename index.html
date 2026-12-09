@@ -190,6 +190,21 @@ body::before{left:7vw;top:22vh}body::after{right:7vw;bottom:22vh;animation-direc
 #app{position:relative;z-index:1}
 #deskHint{display:block;position:fixed;z-index:1;left:0;right:0;bottom:14px;text-align:center;font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.5);pointer-events:none}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}}
+/* ===== 3D UI ===== */
+.wm{perspective:600px}
+.wm .rest{font-weight:800;color:#fff;transform:rotateX(16deg);transform-origin:50% 100%;text-shadow:0 1px 0 #6a2bd0,0 2px 0 #6a2bd0,0 3px 0 #6a2bd0,0 4px 0 #6a2bd0,0 5px 0 #6a2bd0,0 6px 0 #6a2bd0,0 9px 6px rgba(0,0,0,.55),0 0 26px rgba(140,19,251,.65)!important}
+h2{font-weight:800;text-shadow:0 1px 0 #3a1d78,0 2px 0 #3a1d78,0 3px 0 #3a1d78,0 4px 0 #3a1d78,0 6px 8px rgba(0,0,0,.5)}
+.eyebrow,.hud .lvl{text-shadow:0 1px 0 #4a3a12,0 2px 0 #4a3a12,0 4px 5px rgba(0,0,0,.6)}
+.hud strong{font-weight:800;text-shadow:0 1px 0 #2a3a7a,0 2px 0 #2a3a7a,0 3px 0 #2a3a7a,0 4px 0 #2a3a7a,0 5px 0 #2a3a7a,0 8px 8px rgba(0,0,0,.55),0 0 22px rgba(120,160,255,.35)}
+.topbar b{font-weight:700;text-shadow:0 1px 0 #1b2048,0 2px 0 #1b2048,0 3px 0 #1b2048}
+.play-btn,.mode.active,.ghost,.pill,.icon,.hud-pause{border:1px solid rgba(255,255,255,.18)!important;background:linear-gradient(180deg,#4a528f,#1d2252)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),inset 0 -3px 0 rgba(0,0,0,.35),0 4px 0 #0a0d26,0 9px 14px rgba(0,0,0,.5)!important;text-shadow:0 2px 0 rgba(0,0,0,.55);transition:transform .08s,box-shadow .08s}
+.play-btn{background:linear-gradient(180deg,#7fe8ff 0,#a56bff 50%,#ff3d8f 100%)!important;font-weight:800;letter-spacing:.34em;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),inset 0 -5px 0 rgba(0,0,0,.28),0 6px 0 #4a1a7a,0 12px 18px rgba(0,0,0,.55)!important}
+.mode.active{background:linear-gradient(180deg,#58c8e8,#2a5f9a)!important}
+.mode.active::after{display:none}
+.play-btn:active,.ghost:active,.pill:active,.icon:active,.hud-pause:active{transform:translateY(3px)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 1px 0 #0a0d26,0 3px 6px rgba(0,0,0,.5)!important}
+.seg{box-shadow:inset 0 3px 6px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.08)}
+.sheet{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 5px 0 rgba(8,10,30,.9),0 18px 30px rgba(0,0,0,.55)}
+.logo{box-shadow:0 5px 0 rgba(10,10,40,.9),0 14px 24px rgba(0,0,0,.6)}
 </style>
 </head>
 <body>
@@ -590,7 +605,7 @@ function drawObstacle(o){const y=o.y-camY;if(y+o.ext<0||y-o.ext>h)return;const g
   else if(o.type==="bars2"){drawBar(y-15,o.scroll,o.off,o.th,glow);drawBar(y+15,o.scroll,o.off,o.th,glow)}
   else if(isRing(o)){for(const r of ringsOf(o))for(let i=0;i<4;i++){const a0=r.rot+i*HALF,a1=a0+HALF,c=COLORS[mod(i+r.off,4)];
     ctx.strokeStyle=c;ctx.lineWidth=glow?o.th+11:o.th;ctx.beginPath();ctx.arc(o.x,y,r.r,a0,a1);ctx.stroke();
-    if(!glow){ctx.lineWidth=1.6;ctx.strokeStyle="rgba(255,255,255,.22)";ctx.beginPath();ctx.arc(o.x,y,r.r-o.th/2+2,a0+.03,a1-.03);ctx.stroke()}}}
+    if(!glow){ctx.lineWidth=2.4;ctx.strokeStyle="rgba(0,0,0,.28)";ctx.beginPath();ctx.arc(o.x,y,r.r+o.th/2-1.5,a0+.03,a1-.03);ctx.stroke();ctx.lineWidth=1.6;ctx.strokeStyle="rgba(255,255,255,.32)";ctx.beginPath();ctx.arc(o.x,y,r.r-o.th/2+2,a0+.03,a1-.03);ctx.stroke()}}}
   else{ctx.lineCap="round";ctx.lineJoin="round";for(const s of segsOf(o)){const c=COLORS[s.c];ctx.strokeStyle=c;ctx.lineWidth=glow?o.th+11:o.th;ctx.beginPath();ctx.moveTo(s.x1,s.y1-camY);ctx.lineTo(s.x2,s.y2-camY);ctx.stroke();
     if(!glow){ctx.lineWidth=1.6;ctx.strokeStyle="rgba(255,255,255,.24)";ctx.stroke()}}}
   ctx.restore()}if(colorBlind)drawColorMarkers(o)}
