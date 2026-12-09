@@ -88,7 +88,8 @@ h2{margin:8px 0 16px;font-size:20px;font-weight:300;letter-spacing:.3em;padding-
 .hud{position:absolute;z-index:2;top:max(14px,env(safe-area-inset-top));left:0;right:0;display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .hud strong{font-size:46px;font-weight:200;line-height:1;text-shadow:0 0 22px rgba(255,255,255,.18)}
 .hud strong.bump{animation:bump .26s ease-out}
-.hud .lvl{margin-top:5px;font-size:9px;letter-spacing:.36em;color:var(--gold);font-weight:600;padding-left:.36em}
+.hud .lvl{margin-top:5px;font-size:10px;letter-spacing:.3em;color:var(--gold);font-weight:700;padding:3px 10px 3px calc(10px + .3em);border-radius:99px;background:rgba(6,10,28,.62);text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.mission-row button:disabled:not(:empty){opacity:1}.mission-row button:disabled{background:transparent;border-color:transparent;color:var(--gold);font-size:9px}
 #hudLives{margin-top:5px;font-size:9px;letter-spacing:.3em;color:var(--c4)}
 #hudLives:empty{display:none}
 .hud-pause{position:absolute;z-index:4;top:max(14px,env(safe-area-inset-top));right:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid var(--line);padding:0;display:flex;align-items:center;justify-content:center;gap:4px}
@@ -167,7 +168,7 @@ canvas.sk{position:static;inset:auto;display:block;width:34px;height:34px;margin
 .card{width:min(100%,390px)}.sheet{background:linear-gradient(155deg,rgba(25,31,66,.97),rgba(8,11,29,.98));border:1px solid rgba(180,198,255,.18);box-shadow:0 20px 55px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.09);backdrop-filter:none;-webkit-backdrop-filter:none}
 button{min-height:44px;touch-action:manipulation}.play-btn{min-height:56px}.mode{min-height:46px}.dock{gap:clamp(7px,2.5vw,14px)}.icon{width:clamp(43px,11vw,52px);height:clamp(43px,11vw,52px);border-radius:16px}
 .shop-h{margin:18px 0 8px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.24em;text-align:left}.shop-sub{margin:0 0 8px;color:var(--mute);font-size:11px;line-height:1.5;text-align:left}
-#characterList .opt{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px}#characterList .opt small{display:block;color:var(--mute);font-size:9px;letter-spacing:.08em}.char-preview{width:38px;height:38px;display:block}
+#characterList .opt{min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px}#characterList .opt small{display:block;color:var(--mute);font-size:9px;letter-spacing:.08em}canvas.char-preview{position:static;inset:auto;display:block;width:38px;height:38px;margin:0 auto 2px;touch-action:auto;pointer-events:none}
 .mission-heading{margin-top:22px}.mission-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);text-align:left}.mission-row b{font-size:11px;color:#fff}.mission-row small{display:block;color:var(--mute);font-size:10px;margin-top:3px}.mission-row button{min-height:34px;padding:0 10px;border-radius:10px;background:rgba(73,233,247,.12);border:1px solid rgba(73,233,247,.25);font-size:9px;letter-spacing:.08em}.mission-row button:disabled{opacity:.4}
 .power-hud{margin-top:5px;color:#8ff4ff;font-size:9px;letter-spacing:.14em;text-shadow:0 0 10px rgba(73,233,247,.35)}.power-hud:empty{display:none}
 #localBoardList{margin-bottom:10px}.local-score{font-variant-numeric:tabular-nums}.char-equipped{border-color:rgba(73,233,247,.6)!important;box-shadow:0 0 18px rgba(73,233,247,.14)}
@@ -590,12 +591,12 @@ function drawColorMarkers(o){const y=o.y-camY;const glyph=["●","▲","■","�
  else if(isRing(o)){for(const r of ringsOf(o))for(let i=0;i<4;i++){const a=r.rot+(i+.5)*HALF,rr=r.r;ctx.fillText(glyph[mod(i+r.off,4)],o.x+Math.cos(a)*rr,y+Math.sin(a)*rr)}}
  else for(const q of segsOf(o)){const x=(q.x1+q.x2)/2,yy=(q.y1+q.y2)/2;ctx.fillText(glyph[q.c],x,yy-camY)}ctx.restore()}
 function drawCharacterAvatar(x,y,r){if(!currentCharacter||currentCharacter==="none")return;const t=clock,blink=(Math.sin(t*2.3+CHARACTERS.findIndex(c=>c[0]===currentCharacter))>0.985)?0.15:1,sc=r/10;ctx.save();ctx.translate(x,y-r*.12);ctx.scale(sc,sc);if(currentCharacter==="puff")ctx.scale(1+Math.sin(t*4.2)*.055,1+Math.sin(t*4.2)*.055);if(currentCharacter==="comet")ctx.rotate(Math.sin(t*2.8)*.16);const bob=Math.sin(t*(currentCharacter==="byte"?5:currentCharacter==="ghostlet"?2.2:3.2))*1.2;ctx.translate(0,bob);if(currentCharacter==="ghostlet")ctx.globalAlpha=.78+.2*Math.sin(t*3);ctx.lineWidth=1.2;ctx.strokeStyle="rgba(255,255,255,.8)";ctx.fillStyle="#10162c";
- const col=({sprout:"#9df2a0",puff:"#ffd1ec",fox:"#ffb36d",byte:"#8feaff",ghostlet:"#d6dcff",axo:"#ffb4c8",dragon:"#b69aff",comet:"#ffe08c"})[currentCharacter]||"#9df2a0";
+ const col=COLORS[ball.color],eyeC=ball.color===2||ball.color===3?"#fff":"#10162c";
  ctx.fillStyle=col;if(currentCharacter==="fox"){ctx.save();ctx.rotate(Math.sin(t*5)*.28);ctx.beginPath();ctx.ellipse(9,5,5,2.5,.35,0,TAU);ctx.fill();ctx.restore()}if(currentCharacter==="dragon"){ctx.save();ctx.fillStyle="#8d75d6";for(const side of [-1,1]){ctx.save();ctx.rotate(side*Math.sin(t*6)*.22);ctx.beginPath();ctx.moveTo(side*5,-3);ctx.lineTo(side*13,-10);ctx.lineTo(side*10,4);ctx.closePath();ctx.fill();ctx.restore()}ctx.restore()}ctx.beginPath();if(currentCharacter==="fox"){ctx.moveTo(-7,-2);ctx.lineTo(-6,-11);ctx.lineTo(-1,-7);ctx.quadraticCurveTo(0,-10,6,-8);ctx.lineTo(8,-2);ctx.quadraticCurveTo(8,8,0,8);ctx.quadraticCurveTo(-9,8,-7,-2)}else if(currentCharacter==="dragon"){ctx.moveTo(-7,-4);ctx.lineTo(-10,-10);ctx.lineTo(-3,-8);ctx.quadraticCurveTo(0,-11,4,-8);ctx.lineTo(10,-10);ctx.lineTo(7,-3);ctx.quadraticCurveTo(9,8,0,8);ctx.quadraticCurveTo(-9,8,-7,-4)}else{ctx.arc(0,0,8,0,TAU)}ctx.fill();ctx.stroke();
  if(currentCharacter==="sprout"){ctx.fillStyle="#76db87";ctx.beginPath();ctx.ellipse(-2,-9,3,5,-.5+Math.sin(t*3)*.22,0,TAU);ctx.ellipse(3,-9,3,5,.5-Math.sin(t*3)*.22,0,TAU);ctx.fill()}
  if(currentCharacter==="byte"){ctx.strokeStyle=col;ctx.beginPath();ctx.moveTo(-4,-8);ctx.lineTo(-6+Math.sin(t*7),-12);ctx.moveTo(4,-8);ctx.lineTo(6+Math.sin(t*7),-12);ctx.stroke()}
  if(currentCharacter==="axo"){ctx.strokeStyle="#ff86aa";for(const side of [-1,1]){ctx.beginPath();ctx.moveTo(side*6,-2);ctx.lineTo(side*(11+Math.sin(t*6)*1.5),-7);ctx.moveTo(side*6,0);ctx.lineTo(side*(12+Math.sin(t*6)*1.5),0);ctx.stroke()}}
- ctx.fillStyle="#10162c";ctx.beginPath();ctx.ellipse(-3,-1,1.35,2*blink,0,0,TAU);ctx.ellipse(3,-1,1.35,2*blink,0,0,TAU);ctx.fill();ctx.strokeStyle="#10162c";ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,2,2.2,.15,Math.PI-.15);ctx.stroke();ctx.restore()}
+ ctx.fillStyle=eyeC;ctx.beginPath();ctx.ellipse(-3,-1,1.35,2*blink,0,0,TAU);ctx.ellipse(3,-1,1.35,2*blink,0,0,TAU);ctx.fill();ctx.strokeStyle=eyeC;ctx.lineWidth=1;ctx.beginPath();ctx.arc(0,2,2.2,.15,Math.PI-.15);ctx.stroke();ctx.restore()}
 function drawArenaAccents(){const id=ARENAS[arenaI()][2];ctx.save();ctx.globalAlpha=.22;ctx.lineWidth=1.2;const t=clock;
  if(id==="crystal"){ctx.strokeStyle="#a8f5ff";for(let i=0;i<7;i++){const x=(i+1)*w/8+Math.sin(t+i)*9;ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x-18,h*.18);ctx.lineTo(x+7,h*.29);ctx.closePath();ctx.stroke()}}
  else if(id==="ocean"){ctx.strokeStyle="#57caff";for(let i=0;i<5;i++){const y=mod(i*h/5+t*22,h);ctx.beginPath();ctx.ellipse(w*.5,y,w*.42,12,0,0,TAU);ctx.stroke()}}
@@ -625,7 +626,7 @@ function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);const hue=hueCur;
  if(shake>.1)ctx.translate(rand(-shake,shake),rand(-shake,shake));
  const live=state==="playing"||state==="paused";if(!live)ctx.globalAlpha=state==="over"?.07:.2;
  for(const o of obstacles)drawObstacle(o);ctx.globalAlpha=1;
- if(ball&&live){for(const c of items)drawItem(c);drawBall()}
+ if(ball&&live&&state!=="start"){for(const c of items)drawItem(c);drawBall()}
  for(const a of waves){ctx.globalAlpha=clamp(a.life/.45,0,1);ctx.strokeStyle=a.c;ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y-camY,a.r,0,TAU);ctx.stroke()}
  for(const p of parts){ctx.globalAlpha=clamp(p.life/p.max,0,1);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y-camY,p.r,0,TAU);ctx.fill()}
  ctx.globalAlpha=1;ctx.font="600 15px system-ui,sans-serif";ctx.textAlign="center";
