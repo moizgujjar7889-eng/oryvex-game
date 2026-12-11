@@ -485,7 +485,7 @@ if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$("installBtn").cl
 addEventListener("appinstalled",()=>$("installBtn").classList.add("hidden"));
 
 /* ---------- layout ---------- */
-function resize(){dpr=Math.min(window.devicePixelRatio||1,slow?1.5:2);const ap=$("app");w=ap.clientWidth||window.innerWidth;h=ap.clientHeight||window.innerHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);mkBgLayers();
+function resize(){dpr=Math.min(window.devicePixelRatio||1,slow?1.5:2.5);const ap=$("app");w=ap.clientWidth||window.innerWidth;h=ap.clientHeight||window.innerHeight;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);mkBgLayers();
  bg=[];for(let i=0;i<70;i++)bg.push({x:Math.random()*w,y:Math.random()*h,r:rand(.7,2),a:rand(.25,.85),l:[.08,.16,.3][i%3]});
  if(ball){ball.x=w/2;ball.hy=h*.7;for(const o of obstacles)o.x=w/2+(o.dx||0);for(const c of items)c.x=w/2;camY=Math.min(camY,ball.y-h*.58)}else if(state==="start")menuDemo();
  if(isLandscapePhone())pause()}
@@ -515,7 +515,7 @@ function segsOf(o){const s=[],x=o.x,y=o.y,R=o.R;
 const colorAt=(a,off)=>mod(Math.floor(mod(a,TAU)/HALF)+off,4);
 const colorAtX=(o,x,sc=o.scroll,off=o.off)=>mod(Math.floor((x-sc)/(w*.3))+off,4);
 function distSeg(px,py,s){const dx=s.x2-s.x1,dy=s.y2-s.y1,l=dx*dx+dy*dy,t=l?clamp(((px-s.x1)*dx+(py-s.y1)*dy)/l,0,1):0;return Math.hypot(px-(s.x1+t*dx),py-(s.y1+t*dy))}
-function touchMask(o){const br=Math.min(ball.r*.55,5),dx=ball.x-o.x,dy=ball.y-o.y;let m=0;
+function touchMask(o){const br=Math.min(ball.r*.55,4.6),dx=ball.x-o.x,dy=ball.y-o.y;let m=0;
  if(o.type==="bars"){if(Math.abs(dy)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x);return m}
  if(o.type==="bars3"){if(Math.abs(dy+26)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x);if(Math.abs(dy)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x,o.scroll,o.off);if(Math.abs(dy-26)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x,o.scroll,o.off);return m}
  if(o.type==="bars2"){if(Math.abs(dy+15)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x);if(Math.abs(dy-15)<o.th/2+br-1)m|=1<<colorAtX(o,ball.x,o.scroll,o.off);return m}
@@ -538,7 +538,7 @@ function fxUpdate(dt){for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=380*
  if(ball&&state==="playing"){ball.trail.push({x:ball.x,y:ball.y});if(ball.trail.length>16)ball.trail.shift()}}
 
 /* ---------- game flow ---------- */
-let runId=0,runDay="";function startGame(){runId=Date.now();runDay=today();shieldT=slowT=magnetT=0;arenaOff=mode==="daily"?dayN()%ARENAS.length:Math.floor(Math.random()*ARENAS.length);sr=mode==="daily"?mulberry(hash(today())):Math.random;if(mode==="daily"){stats.daily++;saveStats()}tutT=0;ball={x:w/2,y:h*.7,hy:h*.7,vy:0,r:10,color:Math.floor(sr()*4),trail:[]};
+let runId=0,runDay="";function startGame(){runId=Date.now();runDay=today();shieldT=slowT=magnetT=0;arenaOff=mode==="daily"?dayN()%ARENAS.length:Math.floor(Math.random()*ARENAS.length);sr=mode==="daily"?mulberry(hash(today())):Math.random;if(mode==="daily"){stats.daily++;saveStats()}tutT=0;ball={x:w/2,y:h*.7,hy:h*.7,vy:0,r:9,color:Math.floor(sr()*4),trail:[]};
  camY=0;obstacles=[];items=[];parts=[];waves=[];texts=[];score=0;runStars=0;lives=MODES[mode].lives;invuln=0;started=false;continueUsed=false;lastType="";count=0;lvl=1;passedN=0;hueCur=ARENAS[arenaI()][1];banner=null;flash=0;edge=ball.y-130;
  updateHud();setState("playing");toast("ARENA \u00B7 "+ARENAS[arenaI()][0]);last=performance.now()}
 function goHome(){ball=null;menuDemo();setState("start");refreshHome()}
