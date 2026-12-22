@@ -1,0 +1,10 @@
+TITLE: ORYVEX
+
+DESCRIPTION:
+ORYVEX is a neon one-tap arcade game where your ball can only pass through its own color. Bounce past spinning rings, windmills and sliding bars, collect stars and unlock new orbs, trails and tiny companions. Every five obstacles bring a new level with faster spins and new shapes. Choose Classic, Infinity, Hard or Daily mode and try to beat your best score in ORYVEX.
+
+INSTRUCTIONS:
+Tap the screen, click the mouse or press Space, W or the Up arrow to jump. Pass only through parts that match your ball's color. The four-color orb changes your color. Collect stars for points and grab shield, slow-motion or magnet power-ups. Press P or Esc to pause the game.
+
+GENRE: Arcade (check the exact options in the dashboard)
+TAGS: one tap, color, neon, skill, endless
